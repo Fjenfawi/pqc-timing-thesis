@@ -1,0 +1,6 @@
+venv/
+builds/
+impl/
+data/raw/
+*.o
+*.so
