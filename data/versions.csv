@@ -5,3 +5,5 @@ liboqs,https://github.com/open-quantum-safe/liboqs.git,main,98e0db3c28d5246076fc
 mldsa-native,https://github.com/pq-code-package/mldsa-native.git,main,d38418ea3d4cc1c74dc015205bc853a9c8cb9d74,2026-11-24
 mlkem-native,https://github.com/pq-code-package/mlkem-native.git,main,c584a5d757f250be42b2dbb2abfd56b509de8461,2026-11-24
 PQClean,https://github.com/PQClean/PQClean.git,master,0586a824fc0d49df0b6b6e9179d8d15d06d0974f,2026-08-04
+kyber-preslash,https://github.com/pq-crystals/kyber.git,detached,4ecce06d584a4e7cecc42f141aadae39b8431b06,2023-07-26
+kyber-preclangover,https://github.com/pq-crystals/kyber.git,detached,b628ba78711bc28327dc7d2d5c074a00f061884e,2023-12-30
