@@ -1,0 +1,7 @@
+library,url,branch,commit,date
+dilithium,https://github.com/pq-crystals/dilithium.git,master,d35ba3fe5449bee3e6d43e1f296c3ca818bd36be,2026-06-03
+kyber,https://github.com/pq-crystals/kyber.git,standard,d5b791c0c601b543233daccbae2845c6197a9e77,2024-08-21
+liboqs,https://github.com/open-quantum-safe/liboqs.git,main,98e0db3c28d5246076fca81e8753457c765c70d5,2026-11-23
+mldsa-native,https://github.com/pq-code-package/mldsa-native.git,main,d38418ea3d4cc1c74dc015205bc853a9c8cb9d74,2026-11-24
+mlkem-native,https://github.com/pq-code-package/mlkem-native.git,main,c584a5d757f250be42b2dbb2abfd56b509de8461,2026-11-24
+PQClean,https://github.com/PQClean/PQClean.git,master,0586a824fc0d49df0b6b6e9179d8d15d06d0974f,2026-08-04
