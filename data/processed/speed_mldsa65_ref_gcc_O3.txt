@@ -1,0 +1,40 @@
+polyvec_matrix_expand:
+median: 168541 cycles/ticks
+average: 172910 cycles/ticks
+
+poly_uniform_eta:
+median: 2772 cycles/ticks
+average: 2804 cycles/ticks
+
+poly_uniform_gamma1:
+median: 5592 cycles/ticks
+average: 5583 cycles/ticks
+
+poly_ntt:
+median: 4699 cycles/ticks
+average: 4736 cycles/ticks
+
+poly_invntt_tomont:
+median: 5968 cycles/ticks
+average: 5989 cycles/ticks
+
+poly_pointwise_montgomery:
+median: 939 cycles/ticks
+average: 954 cycles/ticks
+
+poly_challenge:
+median: 1362 cycles/ticks
+average: 1351 cycles/ticks
+
+Keypair:
+median: 383190 cycles/ticks
+average: 390752 cycles/ticks
+
+Sign:
+median: 1196572 cycles/ticks
+average: 1534292 cycles/ticks
+
+Verify:
+median: 350572 cycles/ticks
+average: 357996 cycles/ticks
+
