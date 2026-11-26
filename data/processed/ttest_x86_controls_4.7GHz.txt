@@ -1,0 +1,42 @@
+data/raw/kyber_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=484,536  random=486,499
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1305.7  random=1305.7  ticks
+  |t| = 0.19  ->  no evidence of leakage
+
+data/raw/kyber_k3_gcc_O3_decaps_1M.csv
+  samples  fixed=477,605  random=477,782
+  median   fixed=234953  random=234953  ticks
+  mean     fixed=234972.7  random=234972.5  ticks
+  |t| = 0.21  ->  no evidence of leakage
+
+data/raw/kyber_k3_gcc_O3_tomsg_aa_1M.csv
+  samples  fixed=494,521  random=493,722
+  median   fixed=517  random=517  ticks
+  mean     fixed=515.7  random=515.7  ticks
+  |t| = 0.24  ->  no evidence of leakage
+
+data/raw/kyber-preclangover_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=499,563  random=454,937
+  median   fixed=376  random=3666  ticks
+  mean     fixed=373.4  random=3670.9  ticks
+  |t| = 13106.54  ->  LEAK
+
+data/raw/kyber-preslash_k3_gcc_O3_tomsg_1M.csv
+  samples  fixed=478,806  random=478,352
+  median   fixed=893  random=893  ticks
+  mean     fixed=846.2  random=846.0  ticks
+  |t| = 1.55  ->  no evidence of leakage
+
+data/raw/kyber-preslash_k3_gcc_Os_compress_1M.csv
+  samples  fixed=498,372  random=498,696
+  median   fixed=4700  random=4700  ticks
+  mean     fixed=4713.3  random=4713.2  ticks
+  |t| = 1.06  ->  no evidence of leakage
+
+data/raw/kyber-preslash_k3_gcc_Os_tomsg_1M.csv
+  samples  fixed=498,916  random=497,870
+  median   fixed=4653  random=4653  ticks
+  mean     fixed=4676.3  random=4676.3  ticks
+  |t| = 0.43  ->  no evidence of leakage
+
