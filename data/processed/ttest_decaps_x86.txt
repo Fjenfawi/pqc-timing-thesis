@@ -1,0 +1,6 @@
+data/raw/kyber_k3_gcc_O3_decaps_1M.csv
+  samples  fixed=483,538  random=482,162
+  median   fixed=211406  random=211406  ticks
+  mean     fixed=211404.0  random=211403.9  ticks
+  |t| = 0.16  ->  no evidence of leakage
+

@@ -1,0 +1,12 @@
+data/raw/kyber_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=498,680  random=499,550
+  median   fixed=1175  random=1175  ticks
+  mean     fixed=1177.8  random=1177.8  ticks
+  |t| = 1.26  ->  no evidence of leakage
+
+data/raw/kyber-preclangover_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=499,880  random=462,176
+  median   fixed=329  random=3337  ticks
+  mean     fixed=335.2  random=3347.6  ticks
+  |t| = 12651.34  ->  LEAK
+

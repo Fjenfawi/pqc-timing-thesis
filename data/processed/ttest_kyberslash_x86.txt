@@ -1,0 +1,18 @@
+data/raw/kyber-preslash_k3_gcc_O3_tomsg_1M.csv
+  samples  fixed=477,607  random=477,616
+  median   fixed=799  random=799  ticks
+  mean     fixed=763.5  random=763.5  ticks
+  |t| = 0.81  ->  no evidence of leakage
+
+data/raw/kyber-preslash_k3_gcc_Os_compress_1M.csv
+  samples  fixed=496,486  random=495,717
+  median   fixed=4230  random=4230  ticks
+  mean     fixed=4248.8  random=4248.8  ticks
+  |t| = 0.78  ->  no evidence of leakage
+
+data/raw/kyber-preslash_k3_gcc_Os_tomsg_1M.csv
+  samples  fixed=495,697  random=495,986
+  median   fixed=4230  random=4230  ticks
+  mean     fixed=4213.3  random=4213.4  ticks
+  |t| = 1.40  ->  no evidence of leakage
+
