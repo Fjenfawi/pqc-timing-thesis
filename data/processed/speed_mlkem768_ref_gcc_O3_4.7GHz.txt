@@ -1,0 +1,80 @@
+gen_a: 
+median: 34967 cycles/ticks
+average: 35771 cycles/ticks
+
+poly_getnoise_eta1: 
+median: 1691 cycles/ticks
+average: 1689 cycles/ticks
+
+poly_getnoise_eta2: 
+median: 1691 cycles/ticks
+average: 1682 cycles/ticks
+
+NTT: 
+median: 8647 cycles/ticks
+average: 9124 cycles/ticks
+
+INVNTT: 
+median: 10621 cycles/ticks
+average: 11401 cycles/ticks
+
+polyvec_basemul_acc_montgomery: 
+median: 10715 cycles/ticks
+average: 10693 cycles/ticks
+
+poly_tomsg: 
+median: 469 cycles/ticks
+average: 461 cycles/ticks
+
+poly_frommsg: 
+median: 1315 cycles/ticks
+average: 1310 cycles/ticks
+
+poly_compress: 
+median: 422 cycles/ticks
+average: 411 cycles/ticks
+
+poly_decompress: 
+median: 46 cycles/ticks
+average: 54 cycles/ticks
+
+polyvec_compress: 
+median: 2725 cycles/ticks
+average: 3382 cycles/ticks
+
+polyvec_decompress: 
+median: 1832 cycles/ticks
+average: 1842 cycles/ticks
+
+indcpa_keypair: 
+median: 144618 cycles/ticks
+average: 146901 cycles/ticks
+
+indcpa_enc: 
+median: 168447 cycles/ticks
+average: 172229 cycles/ticks
+
+indcpa_dec: 
+median: 51934 cycles/ticks
+average: 52724 cycles/ticks
+
+kyber_keypair_derand: 
+median: 155052 cycles/ticks
+average: 158067 cycles/ticks
+
+kyber_keypair: 
+median: 174228 cycles/ticks
+average: 177950 cycles/ticks
+
+kyber_encaps_derand: 
+median: 181889 cycles/ticks
+average: 184915 cycles/ticks
+
+kyber_encaps: 
+median: 182876 cycles/ticks
+average: 186683 cycles/ticks
+
+kyber_decaps: 
+median: 236926 cycles/ticks
+average: 241411 cycles/ticks
+
