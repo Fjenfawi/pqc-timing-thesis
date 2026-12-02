@@ -1,1 +1,142 @@
-# PQC timing robustness thesis
+# Robustness Evaluation of ML-KEM and ML-DSA Implementations Against Timing Side-Channel Attacks
+
+M.Sc. thesis in Cybersecurity Engineering, Abdullah Al Salem University
+**Student:** Faisal Aljenfawi
+**Supervisors:** Dr. Mohamed Baderelden and Dr. Gandeva Satrya
+
+*Last updated: 2 December 2026*
+
+---
+
+## 1. Aim
+
+The thesis measures whether implementations of the NIST post-quantum standards ML-KEM (FIPS 203) and ML-DSA (FIPS 204) leak secret-dependent execution time on real hardware, and how the implementation, the platform, the compiler and the optimization level affect this leakage.
+
+**Research questions**
+
+| | Question |
+|---|---|
+| RQ1 | Which components of ML-KEM and ML-DSA implementations leak secret-dependent timing, and how much? |
+| RQ2 | How do implementation type and platform affect this leakage? |
+| RQ3 | Which compiler and optimization-level combinations introduce or remove timing leakage? |
+| RQ4 | How effectively do masking and constant-time countermeasures reduce timing leakage? |
+
+**Threat model:** an adversary who submits chosen inputs to ML-KEM decapsulation or ML-DSA signing under a fixed secret key and measures execution time at cycle-level resolution. Power, electromagnetic and fault attacks are out of scope.
+
+## 2. Current status
+
+| Phase | Content | Status |
+|---|---|---|
+| P0 | Proposal corrections, bibliography, research questions, threat model | Done |
+| P1 | Related work | Done |
+| P2 | Laboratory setup, timing harness, validation on x86 | Done |
+| P2 / Step 8 | Compiler matrix (45 builds) and static scan | In progress: leakage tests on the matrix next |
+| P3 | Constant-time screening (Valgrind), STM32 Cortex-M4 platform | Planned |
+| P4-P6 | Experiments for the four research questions | Planned |
+| P7-P9 | Analysis, writing, submission | Planned |
+
+## 3. Method
+
+**Leakage test.** Fixed-versus-random Welch t-test (TVLA / dudect methodology). Each measurement is randomly assigned to a fixed input or a random input; only the target function is timed. After removing the slowest 5 % of measurements, |t| > 4.5 is taken as evidence of input-dependent timing. Every test uses 10^6 measurements.
+
+**Harness.** `harness/x86/harness_kyber.c` times one function call with the serialized time-stamp counter (`lfence; rdtsc` ... `rdtscp; lfence`). Inputs are prepared in batches of 10,000 before measurement (dudect batch method). An A/A mode (both classes receive the fixed input) checks that the harness itself creates no difference.
+
+**Measurement platform (x86-64)**
+
+| Item | Setting |
+|---|---|
+| Processor | AMD Ryzen 7 9800X3D (Zen 5) |
+| Operating system | Ubuntu 24.04 LTS |
+| Clock | Fixed at 4.7 GHz: Core Performance Boost and PBO disabled in the BIOS, verified with `perf` cycle counts |
+| Core isolation | Core 7 reserved for measurements (`isolcpus=7 nohz_full=7 rcu_nocbs=7`), SMT disabled |
+| Compilers | gcc-12.5.0, gcc-13.4.0, clang-18.1.8 |
+
+A second platform, the STM32F407 (ARM Cortex-M4), will be added in Phase P3.
+
+**Implementations**
+
+| Library | Commit | Role |
+|---|---|---|
+| pq-crystals/kyber (standard) | d5b791c | ML-KEM reference, current code (negative control) |
+| pq-crystals/kyber | 4ecce06 | Before the KyberSlash fix (positive control) |
+| pq-crystals/kyber | b628ba7 | Before the clangover fix (positive control) |
+| pq-crystals/dilithium | d35ba3f | ML-DSA reference |
+| PQClean | 0586a82 | Clean and AVX2 implementations |
+| liboqs | 98e0db3 | Library used in deployments |
+| mlkem-native / mldsa-native | c584a5d / d38418e | Hardened implementations |
+
+Exact versions are recorded in `data/versions.csv`.
+
+## 4. Results so far
+
+### 4.1 Validation of the method (ML-KEM-768, 10^6 measurements, 4.7 GHz)
+
+| Build | Function | Median fixed / random (ticks) | \|t\| | Result |
+|---|---|---|---|---|
+| Current, GCC -O3, A/A mode | poly_tomsg | 517 / 517 | 0.24 | No leakage (harness check) |
+| Before clangover fix, Clang 18 -Os | poly_frommsg | 376 / 3,666 | 13,107 | **Leakage** |
+| Current, Clang 18 -Os | poly_frommsg | 1,316 / 1,316 | 0.19 | No leakage |
+| Before KyberSlash fix, GCC -Os (DIV present) | poly_tomsg | 4,653 / 4,653 | 0.43 | No leakage |
+| Before KyberSlash fix, GCC -Os (DIV present) | poly_compress | 4,700 / 4,700 | 1.06 | No leakage |
+| Before KyberSlash fix, GCC -O3 (no DIV) | poly_tomsg | 893 / 893 | 1.55 | No leakage |
+| Current, GCC -O3 | crypto_kem_dec | 234,953 / 234,953 | 0.21 | No leakage |
+
+- The known clangover leak is detected with a large margin, and all fixed versions are clean.
+- The KyberSlash division is present in the binary, but no timing difference was detected on Zen 5. The Cortex-M4, whose division instruction is variable-time, is expected to behave differently (RQ2).
+- Decapsulation takes the same time for valid ciphertexts and for the implicit-rejection path.
+
+### 4.2 Compiler matrix: static scan (RQ3)
+
+3 versions × 3 compilers × 5 optimization levels = 45 programs. The machine code of `poly_tomsg`, `poly_frommsg`, `poly_compress` and `polyvec_compress` was scanned for division instructions (KyberSlash pattern) and branches on single data bits (clangover pattern).
+
+| Finding | Compiler and level |
+|---|---|
+| KyberSlash division | GCC -Os and Clang -O0 (only in the version before the fix) |
+| Clangover branch | Clang -O1, -O2, -O3, -Os (only in versions before the fix); never with GCC |
+| Current code | Clean in all 15 builds |
+
+At Clang -O2 and -O3, the branch exists only in a fallback path used when the input and output buffers overlap, so it may never run in practice. Leakage tests on the flagged builds are the next step.
+
+### 4.3 Baseline cost (reference code, GCC -O3, 4.7 GHz, median ticks)
+
+| Operation | ML-KEM-768 | ML-DSA-65 |
+|---|---|---|
+| Key generation | 174,228 | 425,584 |
+| Encapsulation / signing | 182,876 | 1,334,141 (average 1,732,159) |
+| Decapsulation / verification | 236,926 | 387,655 |
+
+The ML-DSA signing average lies about 30 % above the median because of the variable rejection-sampling loop.
+
+## 5. Repository structure
+
+```
+harness/x86/          timing harness (harness_kyber.c) and Makefile
+analysis/             ttest.py (leakage test), scan_binaries.py (static scan)
+scripts/              tune.sh (measurement setup), build_matrix.sh (compiler matrix)
+data/versions.csv     exact library versions
+data/processed/       result summaries, baselines, compiler versions, scan results
+data/processed/boost_on/   first runs before the clock was fixed (kept for the record)
+```
+
+Not tracked: `impl/` (downloaded libraries), `builds/` (compiled programs), `data/raw/` (raw measurements, several GB), `venv/`.
+
+## 6. Reproducing a measurement
+
+```bash
+./scripts/tune.sh                       # governor, core check, prints "Core 7 clock: 4.70 GHz"
+./scripts/build_matrix.sh               # builds the 45 programs
+python analysis/scan_binaries.py        # static scan -> data/processed/scan_x86.csv
+taskset -c 7 ./builds/kyber-preclangover_k3_clang-18_Os frommsg 1000000 data/raw/test.csv
+python analysis/ttest.py data/raw/test.csv
+```
+
+## 7. Progress log
+
+| Date | Work |
+|---|---|
+| Oct - Nov 2026 | Proposal review; bibliography rebuilt (46 references); technical corrections; research questions and threat model |
+| 12-13 Nov 2026 | Ubuntu measurement system installed; core 7 isolated |
+| 24 Nov 2026 | Repository, libraries and versions; baselines; control versions identified |
+| 25 Nov 2026 | Timing harness and build system |
+| 26 Nov 2026 | Analysis script; harness artifact found and corrected (version 2, batch method, A/A mode); controls validated; Boost disabled in the BIOS and all controls re-run at 4.7 GHz |
+| 2 Dec 2026 | Baselines at 4.7 GHz; compiler matrix (45 builds) and static scan |
