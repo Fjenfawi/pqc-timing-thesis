@@ -4,7 +4,7 @@ M.Sc. thesis in Cybersecurity Engineering, Abdullah Al Salem University
 **Student:** Faisal Aljenfawi
 **Supervisors:** Dr. Mohamed Baderelden and Dr. Gandeva Satrya
 
-*Last updated: 2 December 2026*
+*Last updated: 3 December 2026*
 
 ---
 
@@ -30,7 +30,7 @@ The thesis measures whether implementations of the NIST post-quantum standards M
 | P0 | Proposal corrections, bibliography, research questions, threat model | Done |
 | P1 | Related work | Done |
 | P2 | Laboratory setup, timing harness, validation on x86 | Done |
-| P2 / Step 8 | Compiler matrix (45 builds) and static scan | In progress: leakage tests on the matrix next |
+| P2 / Step 8 | Compiler matrix for ML-KEM on x86: 45 builds, static scan and 33 leakage tests | Done; ML-DSA harness next |
 | P3 | Constant-time screening (Valgrind), STM32 Cortex-M4 platform | Planned |
 | P4-P6 | Experiments for the four research questions | Planned |
 | P7-P9 | Analysis, writing, submission | Planned |
@@ -85,17 +85,31 @@ Exact versions are recorded in `data/versions.csv`.
 - The KyberSlash division is present in the binary, but no timing difference was detected on Zen 5. The Cortex-M4, whose division instruction is variable-time, is expected to behave differently (RQ2).
 - Decapsulation takes the same time for valid ciphertexts and for the implicit-rejection path.
 
-### 4.2 Compiler matrix: static scan (RQ3)
+### 4.2 Compiler matrix (RQ3)
 
-3 versions × 3 compilers × 5 optimization levels = 45 programs. The machine code of `poly_tomsg`, `poly_frommsg`, `poly_compress` and `polyvec_compress` was scanned for division instructions (KyberSlash pattern) and branches on single data bits (clangover pattern).
+3 versions × 3 compilers (gcc-12, gcc-13, clang-18) × 5 optimization levels (-O0, -O1, -O2, -O3, -Os) = 45 programs.
 
-| Finding | Compiler and level |
-|---|---|
-| KyberSlash division | GCC -Os and Clang -O0 (only in the version before the fix) |
-| Clangover branch | Clang -O1, -O2, -O3, -Os (only in versions before the fix); never with GCC |
-| Current code | Clean in all 15 builds |
+**Step 1: static scan.** The machine code of `poly_tomsg`, `poly_frommsg`, `poly_compress` and `polyvec_compress` was scanned for division instructions (KyberSlash pattern) and branches on single data bits (clangover pattern). 12 of 45 builds were flagged, none of them in the current code.
 
-At Clang -O2 and -O3, the branch exists only in a fallback path used when the input and output buffers overlap, so it may never run in practice. Leakage tests on the flagged builds are the next step.
+**Step 2: leakage tests** (10^6 measurements each) on all flagged builds and on all 15 builds of the current code.
+
+| Pattern | Builds where the scan found it | Measured leakage on Zen 5 |
+|---|---|---|
+| Clangover branch (`poly_frommsg`) | Clang -O1, -O2, -O3, -Os (pre-fix versions) | **Leak at -O1 and -Os** (\|t\| 12,582 to 15,060; about 3,400 to 3,800 extra ticks). None at -O2/-O3: the branch exists only in a fallback path for overlapping buffers, and the branch-free vector path runs |
+| KyberSlash division (`poly_tomsg`, `poly_compress`) | GCC-12 -Os, GCC-13 -Os, Clang -O0 (pre-fix version) | None detected (all \|t\| < 2) |
+| Current code | None | None in any of the 15 builds (full decapsulation, all \|t\| < 2.2) |
+
+- A static scan shows what is in the program; only a timing test shows what runs. 12 builds were flagged, 4 leak on this processor.
+- The type of instruction decides: a secret-dependent branch leaks strongly on Zen 5, while the division does not. The Cortex-M4 is expected to differ for the division (RQ2).
+- The clangover fix costs performance: `poly_frommsg` takes 1,034 to 1,316 ticks in the current code against 141 ticks in the vectorized pre-fix code at Clang -O2/-O3.
+
+**Decapsulation time of the current code (median ticks, no leakage in any build)**
+
+| Compiler | -O0 | -O1 | -O2 | -O3 | -Os |
+|---|---|---|---|---|---|
+| gcc-12 | 578,147 | 237,538 | 244,917 | 231,240 | 266,537 |
+| gcc-13 | 564,987 | 239,653 | 245,528 | 238,102 | 276,642 |
+| clang-18 | 679,855 | 227,715 | 205,202 | 204,403 | 224,848 |
 
 ### 4.3 Baseline cost (reference code, GCC -O3, 4.7 GHz, median ticks)
 
@@ -112,7 +126,9 @@ The ML-DSA signing average lies about 30 % above the median because of the varia
 ```
 harness/x86/          timing harness (harness_kyber.c) and Makefile
 analysis/             ttest.py (leakage test), scan_binaries.py (static scan)
-scripts/              tune.sh (measurement setup), build_matrix.sh (compiler matrix)
+scripts/              tune.sh (measurement setup), build_matrix.sh (compiler matrix),
+                      run_tests.sh (runs a list of leakage tests)
+tests/                test lists (one test per line: program target)
 data/versions.csv     exact library versions
 data/processed/       result summaries, baselines, compiler versions, scan results
 data/processed/boost_on/   first runs before the clock was fixed (kept for the record)
@@ -126,6 +142,7 @@ Not tracked: `impl/` (downloaded libraries), `builds/` (compiled programs), `dat
 ./scripts/tune.sh                       # governor, core check, prints "Core 7 clock: 4.70 GHz"
 ./scripts/build_matrix.sh               # builds the 45 programs
 python analysis/scan_binaries.py        # static scan -> data/processed/scan_x86.csv
+./scripts/run_tests.sh tests/groupA_clangover.txt   # leakage tests -> data/processed/results_groupA_clangover.csv
 taskset -c 7 ./builds/kyber-preclangover_k3_clang-18_Os frommsg 1000000 data/raw/test.csv
 python analysis/ttest.py data/raw/test.csv
 ```
@@ -140,3 +157,4 @@ python analysis/ttest.py data/raw/test.csv
 | 25 Nov 2026 | Timing harness and build system |
 | 26 Nov 2026 | Analysis script; harness artifact found and corrected (version 2, batch method, A/A mode); controls validated; Boost disabled in the BIOS and all controls re-run at 4.7 GHz |
 | 2 Dec 2026 | Baselines at 4.7 GHz; compiler matrix (45 builds) and static scan |
+| 3 Dec 2026 | Leakage tests on the compiler matrix (33 tests): clangover leaks only at Clang -O1/-Os; KyberSlash division not measurable on Zen 5; current code clean in all 15 builds |

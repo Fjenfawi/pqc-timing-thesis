@@ -1,0 +1,16 @@
+# Group C: current code, full decapsulation, all compilers and levels
+kyber_k3_gcc-12_O0 decaps
+kyber_k3_gcc-12_O1 decaps
+kyber_k3_gcc-12_O2 decaps
+kyber_k3_gcc-12_O3 decaps
+kyber_k3_gcc-12_Os decaps
+kyber_k3_gcc-13_O0 decaps
+kyber_k3_gcc-13_O1 decaps
+kyber_k3_gcc-13_O2 decaps
+kyber_k3_gcc-13_O3 decaps
+kyber_k3_gcc-13_Os decaps
+kyber_k3_clang-18_O0 decaps
+kyber_k3_clang-18_O1 decaps
+kyber_k3_clang-18_O2 decaps
+kyber_k3_clang-18_O3 decaps
+kyber_k3_clang-18_Os decaps

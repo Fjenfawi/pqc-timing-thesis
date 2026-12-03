@@ -1,0 +1,73 @@
+data/raw/kyber-preclangover_k3_clang-18_O1_frommsg_1M.csv
+  samples  fixed=501,096  random=458,935
+  median   fixed=376  random=3901  ticks
+  mean     fixed=399.7  random=3892.0  ticks
+  |t| = 13542.90  ->  LEAK
+
+data/raw/kyber-preclangover_k3_clang-18_O2_frommsg_1M.csv
+  samples  fixed=499,731  random=500,247
+  median   fixed=141  random=141  ticks
+  mean     fixed=124.5  random=124.5  ticks
+  |t| = 1.06  ->  no evidence of leakage
+
+data/raw/kyber-preclangover_k3_clang-18_O3_frommsg_1M.csv
+  samples  fixed=499,650  random=500,116
+  median   fixed=141  random=141  ticks
+  mean     fixed=121.6  random=121.6  ticks
+  |t| = 0.56  ->  no evidence of leakage
+
+data/raw/kyber-preclangover_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=500,288  random=459,766
+  median   fixed=376  random=3760  ticks
+  mean     fixed=372.0  random=3739.6  ticks
+  |t| = 12684.75  ->  LEAK
+
+data/raw/kyber-preslash_k3_clang-18_O1_frommsg_1M.csv
+  samples  fixed=500,340  random=465,001
+  median   fixed=423  random=4230  ticks
+  mean     fixed=400.9  random=4217.9  ticks
+  |t| = 15059.97  ->  LEAK
+
+data/raw/kyber-preslash_k3_clang-18_O2_frommsg_1M.csv
+  samples  fixed=500,479  random=499,289
+  median   fixed=141  random=141  ticks
+  mean     fixed=124.6  random=124.6  ticks
+  |t| = 0.27  ->  no evidence of leakage
+
+data/raw/kyber-preslash_k3_clang-18_O3_frommsg_1M.csv
+  samples  fixed=500,261  random=499,530
+  median   fixed=141  random=141  ticks
+  mean     fixed=121.6  random=121.6  ticks
+  |t| = 0.11  ->  no evidence of leakage
+
+data/raw/kyber-preslash_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=499,783  random=455,723
+  median   fixed=611  random=3760  ticks
+  mean     fixed=619.9  random=3766.3  ticks
+  |t| = 12582.01  ->  LEAK
+
+data/raw/kyber_k3_clang-18_O1_frommsg_1M.csv
+  samples  fixed=485,232  random=483,093
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1115.3  random=1115.4  ticks
+  |t| = 1.60  ->  no evidence of leakage
+
+data/raw/kyber_k3_clang-18_O2_frommsg_1M.csv
+  samples  fixed=484,115  random=484,513
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1075.8  random=1075.8  ticks
+  |t| = 0.77  ->  no evidence of leakage
+
+data/raw/kyber_k3_clang-18_O3_frommsg_1M.csv
+  samples  fixed=492,537  random=491,905
+  median   fixed=1034  random=1034  ticks
+  mean     fixed=1044.1  random=1044.1  ticks
+  |t| = 1.60  ->  no evidence of leakage
+
+data/raw/kyber_k3_clang-18_Os_frommsg_1M.csv
+  samples  fixed=484,902  random=485,275
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1307.1  random=1307.1  ticks
+  |t| = 0.39  ->  no evidence of leakage
+
+summary written to data/processed/results_groupA_clangover.csv

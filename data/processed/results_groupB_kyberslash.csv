@@ -1,0 +1,7 @@
+program,target,mode,n_fixed,n_random,median_fixed,median_random,mean_fixed,mean_random,abs_t,verdict
+kyber-preslash_k3_gcc-12_Os,tomsg,,478278,478160,4700,4700,4691.0,4691.0,0.14,no leak
+kyber-preslash_k3_gcc-12_Os,compress,,496988,497792,4747,4747,4746.7,4746.7,1.38,no leak
+kyber-preslash_k3_gcc-13_Os,tomsg,,478950,479359,4700,4700,4690.1,4690.2,1.51,no leak
+kyber-preslash_k3_gcc-13_Os,compress,,497456,497256,4700,4700,4716.2,4716.3,1.93,no leak
+kyber-preslash_k3_clang-18_O0,tomsg,,495386,495873,2538,2538,2557.8,2557.8,0.86,no leak
+kyber-preslash_k3_clang-18_O0,compress,,494121,495167,2115,2115,2123.9,2124.0,0.38,no leak

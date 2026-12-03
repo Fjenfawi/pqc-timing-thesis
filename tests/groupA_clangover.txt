@@ -1,0 +1,14 @@
+# Group A: clangover branch (static scan: BR) - poly_frommsg
+kyber-preclangover_k3_clang-18_O1 frommsg
+kyber-preclangover_k3_clang-18_O2 frommsg
+kyber-preclangover_k3_clang-18_O3 frommsg
+kyber-preclangover_k3_clang-18_Os frommsg
+kyber-preslash_k3_clang-18_O1 frommsg
+kyber-preslash_k3_clang-18_O2 frommsg
+kyber-preslash_k3_clang-18_O3 frommsg
+kyber-preslash_k3_clang-18_Os frommsg
+# reference: current code, same compiler and levels
+kyber_k3_clang-18_O1 frommsg
+kyber_k3_clang-18_O2 frommsg
+kyber_k3_clang-18_O3 frommsg
+kyber_k3_clang-18_Os frommsg

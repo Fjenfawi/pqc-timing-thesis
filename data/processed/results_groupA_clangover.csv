@@ -1,0 +1,13 @@
+program,target,mode,n_fixed,n_random,median_fixed,median_random,mean_fixed,mean_random,abs_t,verdict
+kyber-preclangover_k3_clang-18_O1,frommsg,,501096,458935,376,3901,399.7,3892.0,13542.9,LEAK
+kyber-preclangover_k3_clang-18_O2,frommsg,,499731,500247,141,141,124.5,124.5,1.06,no leak
+kyber-preclangover_k3_clang-18_O3,frommsg,,499650,500116,141,141,121.6,121.6,0.56,no leak
+kyber-preclangover_k3_clang-18_Os,frommsg,,500288,459766,376,3760,372.0,3739.6,12684.75,LEAK
+kyber-preslash_k3_clang-18_O1,frommsg,,500340,465001,423,4230,400.9,4217.9,15059.97,LEAK
+kyber-preslash_k3_clang-18_O2,frommsg,,500479,499289,141,141,124.6,124.6,0.27,no leak
+kyber-preslash_k3_clang-18_O3,frommsg,,500261,499530,141,141,121.6,121.6,0.11,no leak
+kyber-preslash_k3_clang-18_Os,frommsg,,499783,455723,611,3760,619.9,3766.3,12582.01,LEAK
+kyber_k3_clang-18_O1,frommsg,,485232,483093,1128,1128,1115.3,1115.4,1.6,no leak
+kyber_k3_clang-18_O2,frommsg,,484115,484513,1081,1081,1075.8,1075.8,0.77,no leak
+kyber_k3_clang-18_O3,frommsg,,492537,491905,1034,1034,1044.1,1044.1,1.6,no leak
+kyber_k3_clang-18_Os,frommsg,,484902,485275,1316,1316,1307.1,1307.1,0.39,no leak

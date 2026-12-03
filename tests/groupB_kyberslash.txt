@@ -1,0 +1,7 @@
+# Group B: KyberSlash division (static scan: DIV) - poly_tomsg and poly_compress
+kyber-preslash_k3_gcc-12_Os tomsg
+kyber-preslash_k3_gcc-12_Os compress
+kyber-preslash_k3_gcc-13_Os tomsg
+kyber-preslash_k3_gcc-13_Os compress
+kyber-preslash_k3_clang-18_O0 tomsg
+kyber-preslash_k3_clang-18_O0 compress
