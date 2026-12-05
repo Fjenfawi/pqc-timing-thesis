@@ -1,0 +1,463 @@
+data/raw/dilithium_m3_clang-18_O0_chknorm_1M.csv
+  samples  fixed=494,304  random=494,589
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1326.1  random=1268.7  ticks
+  |t| = 189.48  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O0_decompose_1M.csv
+  samples  fixed=481,039  random=480,932
+  median   fixed=2632  random=2632  ticks
+  mean     fixed=2620.3  random=2620.3  ticks
+  |t| = 1.74  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O0_make_hint_1M.csv
+  samples  fixed=499,709  random=459,968
+  median   fixed=2068  random=6721  ticks
+  mean     fixed=2065.6  random=6713.4  ticks
+  |t| = 13996.94  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O0_pointwise_1M.csv
+  samples  fixed=485,299  random=485,303
+  median   fixed=1833  random=1833  ticks
+  mean     fixed=1818.2  random=1818.2  ticks
+  |t| = 0.29  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O0_uniform_eta_1M.csv
+  samples  fixed=499,825  random=451,529
+  median   fixed=7238  random=13207  ticks
+  mean     fixed=7295.6  random=13196.1  ticks
+  |t| = 8933.02  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O1_chknorm_1M.csv
+  samples  fixed=490,976  random=492,977
+  median   fixed=470  random=470  ticks
+  mean     fixed=483.7  random=464.7  ticks
+  |t| = 173.64  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O1_decompose_1M.csv
+  samples  fixed=490,250  random=489,864
+  median   fixed=1363  random=1363  ticks
+  mean     fixed=1375.4  random=1375.3  ticks
+  |t| = 0.97  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O1_make_hint_1M.csv
+  samples  fixed=495,358  random=494,838
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1078.9  random=1079.0  ticks
+  |t| = 1.09  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O1_pointwise_1M.csv
+  samples  fixed=490,643  random=489,701
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1088.3  random=1088.2  ticks
+  |t| = 0.57  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O1_uniform_eta_1M.csv
+  samples  fixed=499,811  random=453,896
+  median   fixed=3290  random=8930  ticks
+  mean     fixed=3286.1  random=8898.0  ticks
+  |t| = 10118.09  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O2_chknorm_1M.csv
+  samples  fixed=490,781  random=490,558
+  median   fixed=423  random=423  ticks
+  mean     fixed=411.8  random=396.7  ticks
+  |t| = 165.59  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O2_decompose_1M.csv
+  samples  fixed=491,747  random=491,308
+  median   fixed=1363  random=1363  ticks
+  mean     fixed=1367.3  random=1367.3  ticks
+  |t| = 0.56  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O2_make_hint_1M.csv
+  samples  fixed=496,039  random=496,742
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1077.0  random=1077.1  ticks
+  |t| = 1.92  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O2_pointwise_1M.csv
+  samples  fixed=487,961  random=489,985
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1093.2  random=1093.2  ticks
+  |t| = 0.54  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O2_uniform_eta_1M.csv
+  samples  fixed=500,459  random=458,189
+  median   fixed=2867  random=8460  ticks
+  mean     fixed=2870.5  random=8424.3  ticks
+  |t| = 10281.96  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O3_chknorm_1M.csv
+  samples  fixed=490,508  random=490,599
+  median   fixed=423  random=423  ticks
+  mean     fixed=412.8  random=397.8  ticks
+  |t| = 165.49  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O3_decompose_1M.csv
+  samples  fixed=488,193  random=489,967
+  median   fixed=1363  random=1363  ticks
+  mean     fixed=1380.7  random=1380.7  ticks
+  |t| = 0.97  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O3_make_hint_1M.csv
+  samples  fixed=493,402  random=495,123
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1088.8  random=1088.8  ticks
+  |t| = 0.07  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O3_pointwise_1M.csv
+  samples  fixed=490,875  random=489,042
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1084.1  random=1084.1  ticks
+  |t| = 1.29  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O3_uniform_eta_1M.csv
+  samples  fixed=499,705  random=457,639
+  median   fixed=2914  random=8977  ticks
+  mean     fixed=2909.9  random=8933.9  ticks
+  |t| = 10233.84  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_Os_chknorm_1M.csv
+  samples  fixed=494,311  random=492,324
+  median   fixed=517  random=517  ticks
+  mean     fixed=509.4  random=488.7  ticks
+  |t| = 171.12  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_Os_decompose_1M.csv
+  samples  fixed=489,517  random=490,835
+  median   fixed=1410  random=1410  ticks
+  mean     fixed=1421.8  random=1421.8  ticks
+  |t| = 1.37  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_Os_make_hint_1M.csv
+  samples  fixed=495,211  random=496,487
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1316.8  random=1316.9  ticks
+  |t| = 0.30  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_Os_pointwise_1M.csv
+  samples  fixed=489,368  random=490,162
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1329.9  random=1330.0  ticks
+  |t| = 2.24  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_Os_uniform_eta_1M.csv
+  samples  fixed=499,873  random=457,734
+  median   fixed=3384  random=8836  ticks
+  mean     fixed=3364.7  random=8821.6  ticks
+  |t| = 10332.75  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O0_chknorm_1M.csv
+  samples  fixed=495,042  random=495,566
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1321.9  random=1264.8  ticks
+  |t| = 189.66  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O0_decompose_1M.csv
+  samples  fixed=479,036  random=478,749
+  median   fixed=2585  random=2585  ticks
+  mean     fixed=2598.4  random=2598.4  ticks
+  |t| = 1.11  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O0_make_hint_1M.csv
+  samples  fixed=499,510  random=460,071
+  median   fixed=1880  random=6345  ticks
+  mean     fixed=1902.0  random=6311.1  ticks
+  |t| = 13897.94  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O0_pointwise_1M.csv
+  samples  fixed=489,721  random=488,735
+  median   fixed=1880  random=1880  ticks
+  mean     fixed=1858.7  random=1858.7  ticks
+  |t| = 1.10  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O0_uniform_eta_1M.csv
+  samples  fixed=499,833  random=455,023
+  median   fixed=6721  random=12831  ticks
+  mean     fixed=6749.0  random=12803.7  ticks
+  |t| = 9478.64  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O1_chknorm_1M.csv
+  samples  fixed=491,559  random=491,789
+  median   fixed=470  random=470  ticks
+  mean     fixed=474.1  random=455.5  ticks
+  |t| = 180.68  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O1_decompose_1M.csv
+  samples  fixed=488,961  random=487,317
+  median   fixed=1410  random=1410  ticks
+  mean     fixed=1430.5  random=1430.5  ticks
+  |t| = 0.92  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O1_make_hint_1M.csv
+  samples  fixed=499,940  random=458,926
+  median   fixed=1316  random=5499  ticks
+  mean     fixed=1334.1  random=5465.7  ticks
+  |t| = 12810.49  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O1_pointwise_1M.csv
+  samples  fixed=489,514  random=489,574
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1138.2  random=1138.2  ticks
+  |t| = 0.67  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O1_uniform_eta_1M.csv
+  samples  fixed=500,934  random=458,336
+  median   fixed=3290  random=8413  ticks
+  mean     fixed=3301.9  random=8381.1  ticks
+  |t| = 10109.94  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O2_chknorm_1M.csv
+  samples  fixed=492,675  random=494,947
+  median   fixed=470  random=470  ticks
+  mean     fixed=497.7  random=477.8  ticks
+  |t| = 151.15  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O2_decompose_1M.csv
+  samples  fixed=486,686  random=485,860
+  median   fixed=1457  random=1457  ticks
+  mean     fixed=1442.3  random=1442.3  ticks
+  |t| = 1.12  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O2_make_hint_1M.csv
+  samples  fixed=499,555  random=462,909
+  median   fixed=1081  random=4841  ticks
+  mean     fixed=1085.0  random=4830.3  ticks
+  |t| = 12598.14  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O2_pointwise_1M.csv
+  samples  fixed=487,335  random=487,551
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1130.8  random=1130.8  ticks
+  |t| = 1.41  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O2_uniform_eta_1M.csv
+  samples  fixed=499,163  random=456,636
+  median   fixed=3572  random=8836  ticks
+  mean     fixed=3595.8  random=8834.7  ticks
+  |t| = 10021.85  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O3_chknorm_1M.csv
+  samples  fixed=495,668  random=494,402
+  median   fixed=470  random=470  ticks
+  mean     fixed=497.3  random=477.3  ticks
+  |t| = 151.33  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O3_decompose_1M.csv
+  samples  fixed=490,287  random=488,707
+  median   fixed=1457  random=1457  ticks
+  mean     fixed=1444.8  random=1444.9  ticks
+  |t| = 0.32  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O3_make_hint_1M.csv
+  samples  fixed=500,317  random=460,464
+  median   fixed=1081  random=4841  ticks
+  mean     fixed=1083.8  random=4830.7  ticks
+  |t| = 12255.02  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_O3_pointwise_1M.csv
+  samples  fixed=493,174  random=493,082
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1127.8  random=1127.8  ticks
+  |t| = 0.58  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O3_uniform_eta_1M.csv
+  samples  fixed=501,027  random=456,564
+  median   fixed=3337  random=8648  ticks
+  mean     fixed=3343.9  random=8640.6  ticks
+  |t| = 10139.29  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_Os_chknorm_1M.csv
+  samples  fixed=495,925  random=495,868
+  median   fixed=470  random=470  ticks
+  mean     fixed=491.6  random=472.3  ticks
+  |t| = 160.05  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_Os_decompose_1M.csv
+  samples  fixed=486,001  random=488,678
+  median   fixed=1363  random=1363  ticks
+  mean     fixed=1347.4  random=1347.4  ticks
+  |t| = 1.09  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_Os_make_hint_1M.csv
+  samples  fixed=500,583  random=461,961
+  median   fixed=1598  random=5076  ticks
+  mean     fixed=1595.6  random=5073.3  ticks
+  |t| = 11950.89  ->  LEAK
+
+data/raw/dilithium_m3_gcc-12_Os_pointwise_1M.csv
+  samples  fixed=493,170  random=496,220
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1079.3  random=1079.3  ticks
+  |t| = 0.49  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_Os_uniform_eta_1M.csv
+  samples  fixed=500,592  random=449,888
+  median   fixed=3478  random=8930  ticks
+  mean     fixed=3457.1  random=8890.5  ticks
+  |t| = 10350.35  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O0_chknorm_1M.csv
+  samples  fixed=497,590  random=496,337
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1321.3  random=1264.6  ticks
+  |t| = 189.40  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O0_decompose_1M.csv
+  samples  fixed=478,689  random=479,126
+  median   fixed=2585  random=2585  ticks
+  mean     fixed=2597.4  random=2597.4  ticks
+  |t| = 0.39  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O0_make_hint_1M.csv
+  samples  fixed=499,668  random=451,039
+  median   fixed=1880  random=6298  ticks
+  mean     fixed=1873.2  random=6295.1  ticks
+  |t| = 14509.23  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O0_pointwise_1M.csv
+  samples  fixed=486,108  random=485,587
+  median   fixed=1880  random=1880  ticks
+  mean     fixed=1867.9  random=1868.0  ticks
+  |t| = 2.86  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O0_uniform_eta_1M.csv
+  samples  fixed=499,659  random=455,952
+  median   fixed=6768  random=12831  ticks
+  mean     fixed=6798.3  random=12804.3  ticks
+  |t| = 9485.24  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O1_chknorm_1M.csv
+  samples  fixed=496,916  random=495,984
+  median   fixed=470  random=470  ticks
+  mean     fixed=472.4  random=453.9  ticks
+  |t| = 181.34  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O1_decompose_1M.csv
+  samples  fixed=489,780  random=488,480
+  median   fixed=1457  random=1457  ticks
+  mean     fixed=1443.6  random=1443.5  ticks
+  |t| = 1.15  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O1_make_hint_1M.csv
+  samples  fixed=500,606  random=462,568
+  median   fixed=1316  random=5029  ticks
+  mean     fixed=1326.9  random=5006.6  ticks
+  |t| = 12116.83  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O1_pointwise_1M.csv
+  samples  fixed=489,671  random=488,948
+  median   fixed=1316  random=1316  ticks
+  mean     fixed=1336.3  random=1336.3  ticks
+  |t| = 0.98  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O1_uniform_eta_1M.csv
+  samples  fixed=500,554  random=453,495
+  median   fixed=3478  random=9071  ticks
+  mean     fixed=3467.0  random=9044.0  ticks
+  |t| = 10209.93  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O2_chknorm_1M.csv
+  samples  fixed=491,146  random=492,277
+  median   fixed=470  random=470  ticks
+  mean     fixed=486.1  random=467.0  ticks
+  |t| = 122.62  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O2_decompose_1M.csv
+  samples  fixed=492,317  random=491,522
+  median   fixed=1457  random=1457  ticks
+  mean     fixed=1442.5  random=1442.6  ticks
+  |t| = 2.13  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O2_make_hint_1M.csv
+  samples  fixed=499,920  random=463,533
+  median   fixed=1081  random=4982  ticks
+  mean     fixed=1087.6  random=4962.6  ticks
+  |t| = 12861.60  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O2_pointwise_1M.csv
+  samples  fixed=493,495  random=494,147
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1124.2  random=1124.3  ticks
+  |t| = 1.18  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O2_uniform_eta_1M.csv
+  samples  fixed=498,841  random=452,911
+  median   fixed=3619  random=8977  ticks
+  mean     fixed=3605.2  random=8950.0  ticks
+  |t| = 10438.26  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O3_chknorm_1M.csv
+  samples  fixed=475,452  random=477,304
+  median   fixed=470  random=470  ticks
+  mean     fixed=472.5  random=453.7  ticks
+  |t| = 168.28  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O3_decompose_1M.csv
+  samples  fixed=478,072  random=477,463
+  median   fixed=1457  random=1457  ticks
+  mean     fixed=1451.3  random=1451.4  ticks
+  |t| = 0.92  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O3_make_hint_1M.csv
+  samples  fixed=499,979  random=463,630
+  median   fixed=1316  random=4888  ticks
+  mean     fixed=1326.9  random=4875.4  ticks
+  |t| = 11975.39  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O3_make_hint_aa_1M.csv
+  samples  fixed=490,597  random=490,389
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1079.1  random=1079.1  ticks
+  |t| = 1.80  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O3_pointwise_1M.csv
+  samples  fixed=492,446  random=491,886
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1126.8  random=1126.9  ticks
+  |t| = 1.54  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O3_pointwise_aa_1M.csv
+  samples  fixed=494,772  random=495,876
+  median   fixed=1128  random=1128  ticks
+  mean     fixed=1124.2  random=1124.1  ticks
+  |t| = 0.34  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O3_uniform_eta_1M.csv
+  samples  fixed=500,631  random=455,298
+  median   fixed=3337  random=8789  ticks
+  mean     fixed=3346.8  random=8779.8  ticks
+  |t| = 10280.48  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_Os_chknorm_1M.csv
+  samples  fixed=491,931  random=492,070
+  median   fixed=517  random=470  ticks
+  mean     fixed=503.5  random=483.6  ticks
+  |t| = 156.77  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_Os_decompose_1M.csv
+  samples  fixed=480,050  random=481,275
+  median   fixed=1363  random=1363  ticks
+  mean     fixed=1351.2  random=1351.3  ticks
+  |t| = 0.69  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_Os_make_hint_1M.csv
+  samples  fixed=499,981  random=452,612
+  median   fixed=1316  random=5076  ticks
+  mean     fixed=1336.6  random=5053.0  ticks
+  |t| = 13258.68  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_Os_pointwise_1M.csv
+  samples  fixed=490,501  random=491,812
+  median   fixed=1081  random=1081  ticks
+  mean     fixed=1080.7  random=1080.7  ticks
+  |t| = 0.83  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_Os_uniform_eta_1M.csv
+  samples  fixed=500,702  random=455,687
+  median   fixed=3619  random=9212  ticks
+  mean     fixed=3630.2  random=9185.1  ticks
+  |t| = 10265.55  ->  LEAK
+
+summary written to data/processed/results_groupD_mldsa_components.csv

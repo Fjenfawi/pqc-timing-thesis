@@ -1,0 +1,27 @@
+# Build the Dilithium (ML-DSA) timing harness for one (implementation, compiler, optimization) combination.
+# Examples:
+#   make -f Makefile.dilithium CC=gcc-13   OPT=-O3
+#   make -f Makefile.dilithium CC=clang-18 OPT=-Os
+.RECIPEPREFIX = >
+IMPL ?= dilithium
+CC   ?= gcc
+OPT  ?= -O3
+MODE ?= 3
+
+REF  := ../../impl/$(IMPL)/ref
+LIBFILES := sign.c packing.c polyvec.c poly.c ntt.c reduce.c rounding.c fips202.c symmetric-shake.c randombytes.c
+SRC  := $(addprefix $(REF)/,$(LIBFILES))
+NAME := $(IMPL)_m$(MODE)_$(CC)_$(subst -,,$(OPT))
+OUT  := ../../builds/$(NAME)
+
+all: $(OUT)
+
+$(OUT): harness_dilithium.c $(SRC)
+> @mkdir -p ../../builds
+> $(CC) $(OPT) -DDILITHIUM_MODE=$(MODE) -I$(REF) -o $@ harness_dilithium.c $(SRC)
+> @echo "built: builds/$(NAME)"
+
+clean:
+> rm -f ../../builds/$(IMPL)_m*
+
+.PHONY: all clean

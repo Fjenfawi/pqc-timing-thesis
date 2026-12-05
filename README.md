@@ -4,7 +4,7 @@ M.Sc. thesis in Cybersecurity Engineering, Abdullah Al Salem University
 **Student:** Faisal Aljenfawi
 **Supervisors:** Dr. Mohamed Baderelden and Dr. Gandeva Satrya
 
-*Last updated: 3 December 2026*
+*Last updated: 5 December 2026*
 
 ---
 
@@ -30,7 +30,7 @@ The thesis measures whether implementations of the NIST post-quantum standards M
 | P0 | Proposal corrections, bibliography, research questions, threat model | Done |
 | P1 | Related work | Done |
 | P2 | Laboratory setup, timing harness, validation on x86 | Done |
-| P2 / Step 8 | Compiler matrix for ML-KEM on x86: 45 builds, static scan and 33 leakage tests | Done; ML-DSA harness next |
+| P2 / Step 8 | Compiler matrix on x86: ML-KEM (45 builds, 33 leakage tests) and ML-DSA (15 builds, 95 leakage tests) | Done; other libraries next |
 | P3 | Constant-time screening (Valgrind), STM32 Cortex-M4 platform | Planned |
 | P4-P6 | Experiments for the four research questions | Planned |
 | P7-P9 | Analysis, writing, submission | Planned |
@@ -39,7 +39,7 @@ The thesis measures whether implementations of the NIST post-quantum standards M
 
 **Leakage test.** Fixed-versus-random Welch t-test (TVLA / dudect methodology). Each measurement is randomly assigned to a fixed input or a random input; only the target function is timed. After removing the slowest 5 % of measurements, |t| > 4.5 is taken as evidence of input-dependent timing. Every test uses 10^6 measurements.
 
-**Harness.** `harness/x86/harness_kyber.c` times one function call with the serialized time-stamp counter (`lfence; rdtsc` ... `rdtscp; lfence`). Inputs are prepared in batches of 10,000 before measurement (dudect batch method). An A/A mode (both classes receive the fixed input) checks that the harness itself creates no difference.
+**Harness.** `harness/x86/harness_kyber.c` (ML-KEM) and `harness/x86/harness_dilithium.c` (ML-DSA) time one function call with the serialized time-stamp counter (`lfence; rdtsc` ... `rdtscp; lfence`). Inputs are prepared in batches of 10,000 before measurement (dudect batch method). An A/A mode (both classes receive the fixed input) checks that the harness itself creates no difference.
 
 **Measurement platform (x86-64)**
 
@@ -89,7 +89,7 @@ Exact versions are recorded in `data/versions.csv`.
 
 3 versions × 3 compilers (gcc-12, gcc-13, clang-18) × 5 optimization levels (-O0, -O1, -O2, -O3, -Os) = 45 programs.
 
-**Step 1: static scan.** The machine code of `poly_tomsg`, `poly_frommsg`, `poly_compress` and `polyvec_compress` was scanned for division instructions (KyberSlash pattern) and branches on single data bits (clangover pattern). 12 of 45 builds were flagged, none of them in the current code.
+**Step 1: static scan.** The machine code of `poly_tomsg`, `poly_frommsg`, `poly_compress` and `polyvec_compress` was scanned for division instructions (KyberSlash pattern) and branches on single data bits (clangover pattern). 11 of 45 builds were flagged, none of them in the current code.
 
 **Step 2: leakage tests** (10^6 measurements each) on all flagged builds and on all 15 builds of the current code.
 
@@ -99,7 +99,7 @@ Exact versions are recorded in `data/versions.csv`.
 | KyberSlash division (`poly_tomsg`, `poly_compress`) | GCC-12 -Os, GCC-13 -Os, Clang -O0 (pre-fix version) | None detected (all \|t\| < 2) |
 | Current code | None | None in any of the 15 builds (full decapsulation, all \|t\| < 2.2) |
 
-- A static scan shows what is in the program; only a timing test shows what runs. 12 builds were flagged, 4 leak on this processor.
+- A static scan shows what is in the program; only a timing test shows what runs. 11 builds were flagged, 4 leak on this processor.
 - The type of instruction decides: a secret-dependent branch leaks strongly on Zen 5, while the division does not. The Cortex-M4 is expected to differ for the division (RQ2).
 - The clangover fix costs performance: `poly_frommsg` takes 1,034 to 1,316 ticks in the current code against 141 ticks in the vectorized pre-fix code at Clang -O2/-O3.
 
@@ -111,7 +111,28 @@ Exact versions are recorded in `data/versions.csv`.
 | gcc-13 | 564,987 | 239,653 | 245,528 | 238,102 | 276,642 |
 | clang-18 | 679,855 | 227,715 | 205,202 | 204,403 | 224,848 |
 
-### 4.3 Baseline cost (reference code, GCC -O3, 4.7 GHz, median ticks)
+### 4.3 ML-DSA-65 (Dilithium reference code, 15 builds: gcc-12, gcc-13, clang-18 × -O0 to -Os)
+
+Building blocks (10^6 measurements each, fixed all-zero input against random input, fixed key pair):
+
+| Function | Role | Result |
+|---|---|---|
+| `poly_pointwise_montgomery` | Multiplication with secret data (c·s1, c·s2) | No leakage in any build |
+| `poly_decompose` | High/low bits of secret-dependent values | No leakage in any build |
+| `poly_make_hint` | Hint bits | **Leak** with GCC (all levels) and Clang -O0 (\|t\| 11,950 to 14,509); **none** with Clang -O1 to -Os. Matches the static scan: GCC keeps one branch, Clang removes it. The branch reveals the hint bits, which are published in the signature |
+| `poly_chknorm` | Rejection check | **Leak** in all builds (\|t\| 122 to 190): documented early exit, accepted by the implementers |
+| `poly_uniform_eta` | Sampling of the secret key (rejection sampling) | **Leak** in all builds (\|t\| 8,933 to 10,439); runs once per key, during key generation |
+
+Whole signing (10^5 measurements each, fixed message against random message):
+
+| Mode | Result |
+|---|---|
+| Randomized (hedged, library default) | No leakage in any of the 15 builds (all \|t\| < 1.8): the number of rejection-loop attempts is random for both classes |
+| Deterministic (randomness set to zero) | **Leak** in all 3 builds tested (\|t\| 143 to 226): the number of attempts depends only on the message and key |
+
+The compiler changes which building blocks leak (`make_hint`), but not the result for whole signing. Signing time varies by a factor of 2.6 between builds (median 1,200,286 ticks at Clang -O3 to about 3.07 million at -O0).
+
+### 4.4 Baseline cost (reference code, GCC -O3, 4.7 GHz, median ticks)
 
 | Operation | ML-KEM-768 | ML-DSA-65 |
 |---|---|---|
@@ -124,7 +145,7 @@ The ML-DSA signing average lies about 30 % above the median because of the varia
 ## 5. Repository structure
 
 ```
-harness/x86/          timing harness (harness_kyber.c) and Makefile
+harness/x86/          timing harnesses (harness_kyber.c, harness_dilithium.c) and Makefiles
 analysis/             ttest.py (leakage test), scan_binaries.py (static scan)
 scripts/              tune.sh (measurement setup), build_matrix.sh (compiler matrix),
                       run_tests.sh (runs a list of leakage tests)
@@ -140,7 +161,7 @@ Not tracked: `impl/` (downloaded libraries), `builds/` (compiled programs), `dat
 
 ```bash
 ./scripts/tune.sh                       # governor, core check, prints "Core 7 clock: 4.70 GHz"
-./scripts/build_matrix.sh               # builds the 45 programs
+./scripts/build_matrix.sh               # builds the 60 programs (45 ML-KEM, 15 ML-DSA)
 python analysis/scan_binaries.py        # static scan -> data/processed/scan_x86.csv
 ./scripts/run_tests.sh tests/groupA_clangover.txt   # leakage tests -> data/processed/results_groupA_clangover.csv
 taskset -c 7 ./builds/kyber-preclangover_k3_clang-18_Os frommsg 1000000 data/raw/test.csv
@@ -158,3 +179,4 @@ python analysis/ttest.py data/raw/test.csv
 | 26 Nov 2026 | Analysis script; harness artifact found and corrected (version 2, batch method, A/A mode); controls validated; Boost disabled in the BIOS and all controls re-run at 4.7 GHz |
 | 2 Dec 2026 | Baselines at 4.7 GHz; compiler matrix (45 builds) and static scan |
 | 3 Dec 2026 | Leakage tests on the compiler matrix (33 tests): clangover leaks only at Clang -O1/-Os; KyberSlash division not measurable on Zen 5; current code clean in all 15 builds |
+| 5 Dec 2026 | ML-DSA harness, 15 builds, static scan and 95 leakage tests: arithmetic constant-time; make_hint leak depends on the compiler; chknorm and uniform_eta leak by design; randomized signing shows no message dependence |

@@ -27,7 +27,8 @@ def split_name(path):
     mode = ""
     if name.endswith("_aa"):
         name, mode = name[:-3], "aa"
-    program, _, target = name.rpartition("_")
+    m = re.match(r"^(.+_O[0-3s])_(.+)$", name)
+    program, target = (m.group(1), m.group(2)) if m else name.rpartition("_")[::2]
     return program, target, mode
 
 def analyse(path):

@@ -1,0 +1,78 @@
+program,target,mode,n_fixed,n_random,median_fixed,median_random,mean_fixed,mean_random,abs_t,verdict
+dilithium_m3_clang-18_O0,chknorm,,494304,494589,1316,1316,1326.1,1268.7,189.48,LEAK
+dilithium_m3_clang-18_O0,decompose,,481039,480932,2632,2632,2620.3,2620.3,1.74,no leak
+dilithium_m3_clang-18_O0,make_hint,,499709,459968,2068,6721,2065.6,6713.4,13996.94,LEAK
+dilithium_m3_clang-18_O0,pointwise,,485299,485303,1833,1833,1818.2,1818.2,0.29,no leak
+dilithium_m3_clang-18_O0,uniform_eta,,499825,451529,7238,13207,7295.6,13196.1,8933.02,LEAK
+dilithium_m3_clang-18_O1,chknorm,,490976,492977,470,470,483.7,464.7,173.64,LEAK
+dilithium_m3_clang-18_O1,decompose,,490250,489864,1363,1363,1375.4,1375.3,0.97,no leak
+dilithium_m3_clang-18_O1,make_hint,,495358,494838,1081,1081,1078.9,1079.0,1.09,no leak
+dilithium_m3_clang-18_O1,pointwise,,490643,489701,1081,1081,1088.3,1088.2,0.57,no leak
+dilithium_m3_clang-18_O1,uniform_eta,,499811,453896,3290,8930,3286.1,8898.0,10118.09,LEAK
+dilithium_m3_clang-18_O2,chknorm,,490781,490558,423,423,411.8,396.7,165.59,LEAK
+dilithium_m3_clang-18_O2,decompose,,491747,491308,1363,1363,1367.3,1367.3,0.56,no leak
+dilithium_m3_clang-18_O2,make_hint,,496039,496742,1081,1081,1077.0,1077.1,1.92,no leak
+dilithium_m3_clang-18_O2,pointwise,,487961,489985,1081,1081,1093.2,1093.2,0.54,no leak
+dilithium_m3_clang-18_O2,uniform_eta,,500459,458189,2867,8460,2870.5,8424.3,10281.96,LEAK
+dilithium_m3_clang-18_O3,chknorm,,490508,490599,423,423,412.8,397.8,165.49,LEAK
+dilithium_m3_clang-18_O3,decompose,,488193,489967,1363,1363,1380.7,1380.7,0.97,no leak
+dilithium_m3_clang-18_O3,make_hint,,493402,495123,1081,1081,1088.8,1088.8,0.07,no leak
+dilithium_m3_clang-18_O3,pointwise,,490875,489042,1081,1081,1084.1,1084.1,1.29,no leak
+dilithium_m3_clang-18_O3,uniform_eta,,499705,457639,2914,8977,2909.9,8933.9,10233.84,LEAK
+dilithium_m3_clang-18_Os,chknorm,,494311,492324,517,517,509.4,488.7,171.12,LEAK
+dilithium_m3_clang-18_Os,decompose,,489517,490835,1410,1410,1421.8,1421.8,1.37,no leak
+dilithium_m3_clang-18_Os,make_hint,,495211,496487,1316,1316,1316.8,1316.9,0.3,no leak
+dilithium_m3_clang-18_Os,pointwise,,489368,490162,1316,1316,1329.9,1330.0,2.24,no leak
+dilithium_m3_clang-18_Os,uniform_eta,,499873,457734,3384,8836,3364.7,8821.6,10332.75,LEAK
+dilithium_m3_gcc-12_O0,chknorm,,495042,495566,1316,1316,1321.9,1264.8,189.66,LEAK
+dilithium_m3_gcc-12_O0,decompose,,479036,478749,2585,2585,2598.4,2598.4,1.11,no leak
+dilithium_m3_gcc-12_O0,make_hint,,499510,460071,1880,6345,1902.0,6311.1,13897.94,LEAK
+dilithium_m3_gcc-12_O0,pointwise,,489721,488735,1880,1880,1858.7,1858.7,1.1,no leak
+dilithium_m3_gcc-12_O0,uniform_eta,,499833,455023,6721,12831,6749.0,12803.7,9478.64,LEAK
+dilithium_m3_gcc-12_O1,chknorm,,491559,491789,470,470,474.1,455.5,180.68,LEAK
+dilithium_m3_gcc-12_O1,decompose,,488961,487317,1410,1410,1430.5,1430.5,0.92,no leak
+dilithium_m3_gcc-12_O1,make_hint,,499940,458926,1316,5499,1334.1,5465.7,12810.49,LEAK
+dilithium_m3_gcc-12_O1,pointwise,,489514,489574,1128,1128,1138.2,1138.2,0.67,no leak
+dilithium_m3_gcc-12_O1,uniform_eta,,500934,458336,3290,8413,3301.9,8381.1,10109.94,LEAK
+dilithium_m3_gcc-12_O2,chknorm,,492675,494947,470,470,497.7,477.8,151.15,LEAK
+dilithium_m3_gcc-12_O2,decompose,,486686,485860,1457,1457,1442.3,1442.3,1.12,no leak
+dilithium_m3_gcc-12_O2,make_hint,,499555,462909,1081,4841,1085.0,4830.3,12598.14,LEAK
+dilithium_m3_gcc-12_O2,pointwise,,487335,487551,1128,1128,1130.8,1130.8,1.41,no leak
+dilithium_m3_gcc-12_O2,uniform_eta,,499163,456636,3572,8836,3595.8,8834.7,10021.85,LEAK
+dilithium_m3_gcc-12_O3,chknorm,,495668,494402,470,470,497.3,477.3,151.33,LEAK
+dilithium_m3_gcc-12_O3,decompose,,490287,488707,1457,1457,1444.8,1444.9,0.32,no leak
+dilithium_m3_gcc-12_O3,make_hint,,500317,460464,1081,4841,1083.8,4830.7,12255.02,LEAK
+dilithium_m3_gcc-12_O3,pointwise,,493174,493082,1128,1128,1127.8,1127.8,0.58,no leak
+dilithium_m3_gcc-12_O3,uniform_eta,,501027,456564,3337,8648,3343.9,8640.6,10139.29,LEAK
+dilithium_m3_gcc-12_Os,chknorm,,495925,495868,470,470,491.6,472.3,160.05,LEAK
+dilithium_m3_gcc-12_Os,decompose,,486001,488678,1363,1363,1347.4,1347.4,1.09,no leak
+dilithium_m3_gcc-12_Os,make_hint,,500583,461961,1598,5076,1595.6,5073.3,11950.89,LEAK
+dilithium_m3_gcc-12_Os,pointwise,,493170,496220,1081,1081,1079.3,1079.3,0.49,no leak
+dilithium_m3_gcc-12_Os,uniform_eta,,500592,449888,3478,8930,3457.1,8890.5,10350.35,LEAK
+dilithium_m3_gcc-13_O0,chknorm,,497590,496337,1316,1316,1321.3,1264.6,189.4,LEAK
+dilithium_m3_gcc-13_O0,decompose,,478689,479126,2585,2585,2597.4,2597.4,0.39,no leak
+dilithium_m3_gcc-13_O0,make_hint,,499668,451039,1880,6298,1873.2,6295.1,14509.23,LEAK
+dilithium_m3_gcc-13_O0,pointwise,,486108,485587,1880,1880,1867.9,1868.0,2.86,no leak
+dilithium_m3_gcc-13_O0,uniform_eta,,499659,455952,6768,12831,6798.3,12804.3,9485.24,LEAK
+dilithium_m3_gcc-13_O1,chknorm,,496916,495984,470,470,472.4,453.9,181.34,LEAK
+dilithium_m3_gcc-13_O1,decompose,,489780,488480,1457,1457,1443.6,1443.5,1.15,no leak
+dilithium_m3_gcc-13_O1,make_hint,,500606,462568,1316,5029,1326.9,5006.6,12116.83,LEAK
+dilithium_m3_gcc-13_O1,pointwise,,489671,488948,1316,1316,1336.3,1336.3,0.98,no leak
+dilithium_m3_gcc-13_O1,uniform_eta,,500554,453495,3478,9071,3467.0,9044.0,10209.93,LEAK
+dilithium_m3_gcc-13_O2,chknorm,,491146,492277,470,470,486.1,467.0,122.62,LEAK
+dilithium_m3_gcc-13_O2,decompose,,492317,491522,1457,1457,1442.5,1442.6,2.13,no leak
+dilithium_m3_gcc-13_O2,make_hint,,499920,463533,1081,4982,1087.6,4962.6,12861.6,LEAK
+dilithium_m3_gcc-13_O2,pointwise,,493495,494147,1128,1128,1124.2,1124.3,1.18,no leak
+dilithium_m3_gcc-13_O2,uniform_eta,,498841,452911,3619,8977,3605.2,8950.0,10438.26,LEAK
+dilithium_m3_gcc-13_O3,chknorm,,475452,477304,470,470,472.5,453.7,168.28,LEAK
+dilithium_m3_gcc-13_O3,decompose,,478072,477463,1457,1457,1451.3,1451.4,0.92,no leak
+dilithium_m3_gcc-13_O3,make_hint,,499979,463630,1316,4888,1326.9,4875.4,11975.39,LEAK
+dilithium_m3_gcc-13_O3,make_hint,aa,490597,490389,1081,1081,1079.1,1079.1,1.8,no leak
+dilithium_m3_gcc-13_O3,pointwise,,492446,491886,1128,1128,1126.8,1126.9,1.54,no leak
+dilithium_m3_gcc-13_O3,pointwise,aa,494772,495876,1128,1128,1124.2,1124.1,0.34,no leak
+dilithium_m3_gcc-13_O3,uniform_eta,,500631,455298,3337,8789,3346.8,8779.8,10280.48,LEAK
+dilithium_m3_gcc-13_Os,chknorm,,491931,492070,517,470,503.5,483.6,156.77,LEAK
+dilithium_m3_gcc-13_Os,decompose,,480050,481275,1363,1363,1351.2,1351.3,0.69,no leak
+dilithium_m3_gcc-13_Os,make_hint,,499981,452612,1316,5076,1336.6,5053.0,13258.68,LEAK
+dilithium_m3_gcc-13_Os,pointwise,,490501,491812,1081,1081,1080.7,1080.7,0.83,no leak
+dilithium_m3_gcc-13_Os,uniform_eta,,500702,455687,3619,9212,3630.2,9185.1,10265.55,LEAK

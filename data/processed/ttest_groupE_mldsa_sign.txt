@@ -1,0 +1,109 @@
+data/raw/dilithium_m3_gcc-12_O0_sign_100000.csv
+  samples  fixed=47,512  random=47,488
+  median   fixed=3073988  random=3101272  ticks
+  mean     fixed=3610096.9  random=3611499.8  ticks
+  |t| = 0.11  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O1_sign_100000.csv
+  samples  fixed=47,469  random=47,531
+  median   fixed=1447553  random=1449621  ticks
+  mean     fixed=1693299.9  random=1697074.6  ticks
+  |t| = 0.62  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O2_sign_100000.csv
+  samples  fixed=47,483  random=47,517
+  median   fixed=1383586  random=1379920  ticks
+  mean     fixed=1614587.2  random=1607143.0  ticks
+  |t| = 1.30  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O3_sign_100000.csv
+  samples  fixed=47,465  random=47,535
+  median   fixed=1346268  random=1345892  ticks
+  mean     fixed=1574954.7  random=1572384.1  ticks
+  |t| = 0.46  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_Os_sign_100000.csv
+  samples  fixed=47,488  random=47,513
+  median   fixed=1434064  random=1437307  ticks
+  mean     fixed=1672258.5  random=1672850.3  ticks
+  |t| = 0.10  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O0_sign_100000.csv
+  samples  fixed=47,364  random=47,636
+  median   fixed=3064588  random=3074082  ticks
+  mean     fixed=3575108.7  random=3591561.9  ticks
+  |t| = 1.30  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O1_sign_100000.csv
+  samples  fixed=47,602  random=47,398
+  median   fixed=1511144  random=1512601  ticks
+  mean     fixed=1760872.7  random=1771385.9  ticks
+  |t| = 1.66  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O2_sign_100000.csv
+  samples  fixed=47,696  random=47,304
+  median   fixed=1418883  random=1419376  ticks
+  mean     fixed=1659202.5  random=1663077.4  ticks
+  |t| = 0.65  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_O3_sign_100000.csv
+  samples  fixed=47,645  random=47,357
+  median   fixed=1352895  random=1351391  ticks
+  mean     fixed=1576828.1  random=1572930.2  ticks
+  |t| = 0.69  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-13_Os_sign_100000.csv
+  samples  fixed=47,541  random=47,459
+  median   fixed=1474578  random=1474907  ticks
+  mean     fixed=1723610.9  random=1719969.6  ticks
+  |t| = 0.59  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O0_sign_100000.csv
+  samples  fixed=47,609  random=47,391
+  median   fixed=3059324  random=3060405  ticks
+  mean     fixed=3548443.4  random=3569816.4  ticks
+  |t| = 1.72  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O1_sign_100000.csv
+  samples  fixed=47,660  random=47,340
+  median   fixed=1370450  random=1370520  ticks
+  mean     fixed=1599217.2  random=1600379.1  ticks
+  |t| = 0.20  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O2_sign_100000.csv
+  samples  fixed=47,490  random=47,510
+  median   fixed=1276990  random=1278400  ticks
+  mean     fixed=1492148.6  random=1497361.0  ticks
+  |t| = 0.96  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_O3_sign_100000.csv
+  samples  fixed=47,755  random=47,245
+  median   fixed=1200286  random=1200662  ticks
+  mean     fixed=1401931.5  random=1402931.7  ticks
+  |t| = 0.20  ->  no evidence of leakage
+
+data/raw/dilithium_m3_clang-18_Os_sign_100000.csv
+  samples  fixed=47,317  random=47,683
+  median   fixed=1486610  random=1484730  ticks
+  mean     fixed=1745671.3  random=1742251.5  ticks
+  |t| = 0.54  ->  no evidence of leakage
+
+data/raw/dilithium_m3_gcc-12_O3_sign_det_100000.csv
+  samples  fixed=50,048  random=44,952
+  median   fixed=887407  random=1234314  ticks
+  mean     fixed=903936.2  random=1450246.1  ticks
+  |t| = 159.45  ->  LEAK
+
+data/raw/dilithium_m3_gcc-13_O3_sign_det_100000.csv
+  samples  fixed=49,784  random=45,217
+  median   fixed=953583  random=1242962  ticks
+  mean     fixed=971574.0  random=1467335.5  ticks
+  |t| = 142.73  ->  LEAK
+
+data/raw/dilithium_m3_clang-18_O3_sign_det_100000.csv
+  samples  fixed=49,965  random=45,036
+  median   fixed=586654  random=1098343  ticks
+  mean     fixed=598111.9  random=1291461.5  ticks
+  |t| = 225.56  ->  LEAK
+
+summary written to data/processed/results_groupE_mldsa_sign.csv
